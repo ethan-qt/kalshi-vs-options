@@ -1,0 +1,8 @@
+databento
+pandas
+python-dotenv
+requests
+scipy
+tzdata
+pytest
+matplotlib
