@@ -5,7 +5,7 @@ Kalshi lists contracts that pay $1 if oil settles above a set price that day. CM
 1. **Accuracy:** do same-day options predict the outcome better than Kalshi's own price, or than OVX (a 30-day oil volatility index)?
 2. **Profit:** after all costs, does trading the gap and hedging it with oil futures make money?
 
-The test rules were written down and frozen before any results were seen ([RULES.md](RULES.md)). The numbers below cover the **development days only** (Mar 9 to Oct 8, 2026). Days from Oct 9 on are held back for one final test and have not been opened, so **these results are preliminary**.
+The test rules were written down and frozen before any results were seen ([RULES.md](RULES.md)). The numbers below cover the **development days only** (Mar 9 to Oct 8, 2026). The 150 trading days from Oct 9 on are held back for one final test, expected in May 2027, and have not been opened, so **these results are preliminary**.
 
 ## Key findings
 

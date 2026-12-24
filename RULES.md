@@ -12,7 +12,7 @@ Frozen Dec 23, 2026, before any results were seen, so a good result can't come f
 | Set | Dates (2026) | Days | Purpose |
 |---|---|---|---|
 | Development | Mar 9 to Oct 8 | up to 150 | Build and debug the code |
-| Held back | Oct 9 to Dec 22 | up to 50 | Opened once, for the final answer |
+| Held back | Oct 9 to Dec 22 (later extended, see the bottom) | up to 50 (now 150) | Opened once, for the final answer |
 
 - **Main market:** Kalshi daily WTI oil (KXWTI), "above" contracts only.
 - **Control:** Kalshi S&P 500 4:00pm contracts (KXINXU) against SPXW options. It checks the code and does not count toward pass or fail.
@@ -79,6 +79,7 @@ Made after two data checks that did not look at any gap between Kalshi and the o
 
 All on Dec 23, 2026.
 
+- **Held-back set extended from 50 to 150 days, decided by Ethan before any held-back day was opened.** It now covers the first 150 Kalshi oil days from Oct 9, 2026, expected to end around May 18, 2027. It is still opened only once, and the pass, fail and inconclusive rules are unchanged. Reason: 50 days would probably be inconclusive.
 - **Details the rules left open, set before any result was seen.** A CME quote counts if it was updated in the 5 minutes before entry; a Kalshi quote stands until it changes, for up to 30 minutes. An entry time is skipped if the curve implies impossible chances or misses more than 40% of the central option quotes. The rival's price is the middle of the bid and ask; it sells at the bid with the same hedge and costs.
 - **Code fix after the first development run.** The contract-month rule now also drops a day when Kalshi and CME settle more than $0.05 apart. This removed one day, Jun 15, and moved the main result from 1.50 to 1.34 cents.
 - **Control standards, set before any S&P 500 result was seen.** The typical gap must be 3 cents or less, the average gap within 2 cents of zero, and prices must line up best within 1 minute of the same time. The control's hedge is a same-day call and put that act like the index, and it has no option-spread score.
