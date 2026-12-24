@@ -1,0 +1,11 @@
+.env
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+.DS_Store
+# Reports with raw market prices stay private; only these summaries are shared
+reports/*
+!reports/backtest_summary.txt
+!reports/backtest_dropped_days.csv
+!reports/sp_control_summary.txt
