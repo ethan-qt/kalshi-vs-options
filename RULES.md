@@ -77,10 +77,26 @@ Made after two data checks that did not look at any gap between Kalshi and the o
 
 ## Changes after freezing
 
-All on Dec 23, 2026.
+All on Dec 23, 2026, unless another date is given.
 
 - **Held-back set extended from 50 to 150 days, decided by Ethan before any held-back day was opened.** It now covers the first 150 Kalshi oil days from Oct 9, 2026, expected to end around May 18, 2027. It is still opened only once, and the pass, fail and inconclusive rules are unchanged. Reason: 50 days would probably be inconclusive.
 - **Details the rules left open, set before any result was seen.** A CME quote counts if it was updated in the 5 minutes before entry; a Kalshi quote stands until it changes, for up to 30 minutes. An entry time is skipped if the curve implies impossible chances or misses more than 40% of the central option quotes. The rival's price is the middle of the bid and ask; it sells at the bid with the same hedge and costs.
 - **Code fix after the first development run.** The contract-month rule now also drops a day when Kalshi and CME settle more than $0.05 apart. This removed one day, Jun 15, and moved the main result from 1.50 to 1.34 cents.
 - **Control standards, set before any S&P 500 result was seen.** The typical gap must be 3 cents or less, the average gap within 2 cents of zero, and prices must line up best within 1 minute of the same time. The control's hedge is a same-day call and put that act like the index, and it has no option-spread score.
 - **Control code fix after its first run.** It wrongly dropped 44 days by using oil's $0.05 settlement limit on an index near 7,500. A day is now dropped only if Kalshi and the official close disagree on a strike. All three checks passed before and after.
+- **Dec 26, 2026: settlement time, early-settlement days and two-event days, decided by Ethan before any held-back data was downloaded or tested.** The Kalshi check read only event names, dates, times and rule wording with the numbers hidden. Separately, Claude's web searches showed another site's wins and losses on six Kalshi oil contracts from Nov 3 to 10, 2026, some public odds, and a Dec 24 oil price. None of it was used in these decisions. Reason: Kalshi moved its closing time from 2:30pm to 6:30pm ET from the Dec 18, 2026 event, and Nov 3, 2026 has two events. The rules did not cover either case.
+  1. **Settlement time.** "Settlement" means the time CME publishes for that day's oil settlement, normally 2:30pm ET. It does not mean Kalshi's closing time. Entry times are still counted back from settlement.
+  2. **Early or no settlement.** A day is dropped if CME's calendar shows an early oil settlement or none, such as Dec 24, 2026. This is decided from the calendar, never from prices. Dropped days still count toward the 150, as before.
+  3. **Two events on one day.** Use the regular daily event, whose name ends in its closing hour. For Nov 3, 2026 that is KXWTI-26NOV0314.
+  4. **Before and after the change.** Results for days before Dec 18, 2026 and for days from Dec 18 on are also reported separately, for information only. This cannot change pass, fail or inconclusive.
+  5. **Settlement check.** The $0.05 limit is unchanged. The report also says on how many days Kalshi's and CME's settlement prices differ at all.
+  6. **Stop condition.** If Kalshi says these contracts settle on anything other than the daily settlement price, stop and ask Ethan before opening any held-back data.
+  7. **Evidence for rule 1.** Kalshi's API links KXWTI to contract_terms/COMMODITIES.pdf and names ICE as the source (API answer saved Dec 4, 2026, before the closing time changed). That document defines "settlement price" as the source agency's official daily settlement or closing price, but gives no clock time, so 2:30pm ET is inferred from CME's normal schedule and not confirmed by Kalshi. The Dec 18 to 24, 2026 contracts still say "daily settlement price". Kalshi's support chat did not answer the question on Dec 26, 2026.
+
+## Before the final test
+
+- [ ] Refresh the saved event list, which stops at Dec 24, 2026.
+- [ ] Confirm CME's holiday calendar and oil settlement times on CME's own site. The dates found so far come from other sites.
+- [ ] Drop the days when CME settles oil early or not at all.
+- [ ] Choose the right event on any day with two.
+- [ ] Check that KXWTI still links to COMMODITIES.pdf and that the contract rules still say "daily settlement price".
